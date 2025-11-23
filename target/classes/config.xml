@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+    
+    <!-- 1. ScholarshipDiscount Bean -->
+    <bean id ="scholarshipDiscount" class="com.freeApp.ScholarshipDiscount" />
+
+    <!-- 2. StudentFeeService Bean with Constructor Injection -->
+    
+    <bean id="studentFeeService" class="com.freeApp.StudentFeeService">
+        <constructor-arg ref="scholarshipDiscount" />
+    </bean>
+    
+    <bean id="student" class="com.freeApp.Student">
+        <property name="studentName" value="Rahul" />
+        <property name="originalFee" value="10000" />
+    </bean>
+
+</beans>
